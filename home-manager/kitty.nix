@@ -4,13 +4,11 @@
     # The one place to set the theme. Names are file names in kitty-themes
     # (`ls $(nix eval --raw nixpkgs#kitty-themes)/share/kitty-themes/themes`).
     # Follows the macOS appearance. tmux uses ANSI colours, and nvim's
-    # colors/kitty.lua reads these files, so both follow.
+    # colors/kitty.lua reads these files, so both follow. Dark in both modes.
     autoThemeFiles = {
-      light = "tokyo_night_day";
-      dark = "tokyo_night_moon";
-      # light = "Dayfox";
-      # dark = "Nightfox";
-      noPreference = "tokyo_night_moon";
+      light = "Eldritch";
+      dark = "Eldritch";
+      noPreference = "Eldritch";
     };
     font = {
       # package = pkgs.nerdfonts.firacode;
@@ -126,15 +124,4 @@
     #  color17 #FF5D62
     #'';
   };
-  # tokyo_night_day's green, yellow and cyan are under 4.5:1 contrast. Darker
-  # values here. nvim's colors/kitty.lua copies them to :terminal too.
-  xdg.configFile."kitty/light-theme.auto.conf".text = lib.mkForce ''
-    include ${pkgs.kitty-themes}/share/kitty-themes/themes/tokyo_night_day.conf
-    color2  #3d5a1e
-    color10 #3d5a1e
-    color3  #6e5226
-    color11 #6e5226
-    color6  #005f7f
-    color14 #005f7f
-  '';
 }

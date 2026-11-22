@@ -6,6 +6,7 @@ return {
   { "LazyVim/LazyVim", opts = { colorscheme = "kitty" } },
   { "nvim-mini/mini.base16", lazy = false, priority = 1000 },
   { "EdenEast/nightfox.nvim", lazy = false, priority = 1000 },
+  { "eldritch-theme/eldritch.nvim", lazy = false, priority = 1000 },
   {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
