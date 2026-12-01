@@ -19,6 +19,21 @@ vim.keymap.set("n", "<leader>cH", function()
   vim.lsp.buf.typehierarchy("supertypes")
 end, { desc = "Supertypes (type hierarchy)" })
 
+-- The stock handlers fill the quickfix list and open it in a bottom pane that
+-- stays open. Show that list in the Snacks picker instead, which closes on pick.
+-- ponytail: wraps handlers that 0.12 marks "remove in 0.13"; if 0.13 drops
+-- them, re-check how typehierarchy shows results.
+for _, method in ipairs({ "typeHierarchy/subtypes", "typeHierarchy/supertypes" }) do
+  local orig = vim.lsp.handlers[method]
+  vim.lsp.handlers[method] = function(err, result, ...)
+    orig(err, result, ...)
+    if result then
+      vim.cmd.cclose()
+      Snacks.picker.qflist({ title = method:match("/(.*)") })
+    end
+  end
+end
+
 -- Comment toggle via Neovim's built-in commenting (gc/gcc). remap = true so it
 -- resolves to the native <Plug> mappings. Replaces Comment.nvim, which crashed
 -- on filetypes without a treesitter parser (e.g. nix) on Neovim 0.11+.
