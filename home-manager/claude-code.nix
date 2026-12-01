@@ -137,6 +137,11 @@ in
       # Tempo worklogs via the Tempo REST API (Activity + Account attributes,
       # Pacific dates). Local skill, not a flake input.
       tempo-timesheets = ./skills/tempo-timesheets;
+
+      # Branch history as a story: each commit adds code in its final shape, no
+      # later commit rewrites what an earlier one on the branch added. Ships
+      # scripts/churn.py, which measures that. Local skill, not a flake input.
+      commit-story = ./skills/commit-story;
     };
   };
 
