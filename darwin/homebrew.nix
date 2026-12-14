@@ -44,6 +44,7 @@
       "autoconf"
       "automake"
       "avro-c"
+      "awscli"
       "bash"
       "bison"
       "boost"
@@ -85,6 +86,10 @@
       "okta-aws-cli"
       "opencode"
       "openssl"
+      # pyenv Pythons (and the SDE CLI on top of them) link against
+      # openssl@3's libssl.3.dylib. "openssl" now resolves to openssl@4, so
+      # without this pin cleanup = "zap" uninstalls @3 and breaks `import ssl`.
+      "openssl@3"
       "pipx"
       "pnpm"
       "poetry"

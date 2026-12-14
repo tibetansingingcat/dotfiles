@@ -34,7 +34,6 @@
     nodejs_22
     purescript
     lazygit
-    awscli2
     reattach-to-user-namespace
     rustup
     actionlint
